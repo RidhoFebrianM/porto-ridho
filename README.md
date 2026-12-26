@@ -1,7 +1,7 @@
-# Portfolio — Next.js + Three.js
+# Portfolio — Next.js
 
-Website portofolio personal monokrom dengan kartu ID lanyard 3D interaktif.
-Stack: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, React Three Fiber + Rapier, Motion, Lenis.
+Website portofolio personal monokrom dengan foto hero dan daftar skill berbentuk keycap keyboard.
+Stack: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Motion, Lenis.
 
 ## Menjalankan lokal
 
@@ -16,30 +16,15 @@ npm run build                # cek build produksi
 
 Semua konten ada di **`src/data/portfolio.ts`**: profil, kontak, pendidikan, interests, skills, projects, experience, sertifikat, dan menu. Cari komentar `TODO` untuk bagian yang masih placeholder.
 
-- **Skill**: setiap skill butuh ikon dari [react-icons](https://react-icons.github.io/react-icons) (set `Si` = Simple Icons). Tambahkan import di bagian atas file, misalnya `import { SiDocker } from "react-icons/si"`, lalu `{ name: "Docker", category: "Tools", icon: SiDocker }`. Tombol filter kategori dibuat otomatis dari kategori yang dipakai.
+- **Skill**: setiap skill butuh ikon dari [react-icons](https://react-icons.github.io/react-icons) (set `Si` = Simple Icons) dan warna keycap. Tambahkan import di bagian atas file, misalnya `import { SiDocker } from "react-icons/si"`, lalu `{ name: "Docker", category: "Tools", icon: SiDocker, color: "#2496ED" }`. Maksimal 15 skill (satu huruf per keycap, lihat `LETTERS` di `Skills.tsx`).
 - **Project**: `slug` menjadi URL halaman detail `/projects/<slug>`. Taruh thumbnail di `public/images/projects/`.
 - **Sertifikat**: taruh gambar di `public/images/certificates/`.
 - **CV**: ganti `public/cv/cv.pdf`.
 - **Domain**: ubah `profile.siteUrl` agar sitemap, robots, dan Open Graph memakai URL yang benar.
 
-## Lanyard 3D
+## Foto hero
 
-Kode ada di `src/components/lanyard/`:
-
-| File | Isi |
-| --- | --- |
-| `Lanyard.tsx` | Canvas, fisika (rope + spherical joint), drag/lempar, material, lighting |
-| `textures.ts` | Menggambar tekstur depan/belakang kartu dan tali memakai `<canvas>` |
-| `LanyardLoader.tsx` | Dynamic import (tanpa SSR), dimuat saat browser idle, pause saat tidak terlihat |
-| `StaticCard.tsx` | Kartu statis untuk pengguna `prefers-reduced-motion` |
-
-Tidak ada file `.glb`. Kartunya dibuat dari geometri, dan teksturnya digambar saat runtime.
-
-- **Foto**: taruh di `public/images/` lalu sesuaikan `profile.photo` di `src/data/portfolio.ts` (pakai nama file baru tiap ganti foto supaya tidak kena cache browser). Rasio terbaik kira-kira 9:8 (area foto di kartu 416×370). Foto otomatis dibuat grayscale. Kalau file tidak ada, kartu menampilkan inisial.
-- **Teks kartu**: nama, role pertama, nickname, dan host GitHub diambil dari `portfolio.ts`.
-- **Desain kartu**: edit `drawFront` / `drawBack` di `textures.ts` (Canvas 2D API biasa, 512×720 px).
-- **Tekstur tali**: edit `makeBandTexture` di `textures.ts`. Kalau mau memakai gambar, ganti dengan `new THREE.TextureLoader().load("/images/band.png")` dan set `wrapS = wrapT = THREE.RepeatWrapping`.
-- **Fisika**: `gravity`, `angularDamping`, `linearDamping`, dan panjang rope joint ada di `Lanyard.tsx`.
+Taruh PNG tanpa latar (transparan) di `public/images/`, lalu sesuaikan `profile.photo` di `src/data/portfolio.ts`. Pakai nama file baru tiap ganti foto supaya tidak kena cache browser. Kalau rasionya bukan 842×1082, ubah juga `width`/`height` di `Hero.tsx`.
 
 ## Form kontak (Formspree)
 
@@ -66,6 +51,6 @@ Setelah dapat domain, perbarui `profile.siteUrl` di `portfolio.ts`.
 ## Aksesibilitas & performa
 
 - Tema gelap default. Toggle terang/gelap disimpan di `localStorage`; kalau belum pernah dipilih, mengikuti `prefers-color-scheme`.
-- `prefers-reduced-motion`: animasi, smooth scroll, custom cursor, dan preloader dimatikan, dan lanyard diganti kartu statis.
+- `prefers-reduced-motion`: animasi, smooth scroll, custom cursor, dan preloader dimatikan.
 - Ada link "Skip to main content", fokus keyboard yang terlihat, dan alt text di semua gambar.
-- Section bawah dan modul 3D di-split jadi chunk terpisah. Canvas 3D baru dimuat saat browser idle dan berhenti render ketika keluar layar.
+- Section bawah di-split jadi chunk terpisah.

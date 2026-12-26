@@ -70,7 +70,7 @@ export const profile = {
   ],
   cv: "/cv/cv.pdf",
   photo: "/images/ridho-cutout.png", // foto hero, PNG tanpa latar (transparan). Ganti foto = ganti nama file juga, biar cache browser tidak menampilkan yang lama
-  siteUrl: "https://porto-ridho-pied.vercel.app",
+  siteUrl: "https://porto-ridho-silk.vercel.app",
   copyrightYear: 2026,
 };
 

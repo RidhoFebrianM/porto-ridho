@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
 import { contact, profile } from "@/data/portfolio";
 import Magnetic from "@/components/ui/Magnetic";
-import LanyardLoader from "@/components/lanyard/LanyardLoader";
+import Image from "next/image";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -37,11 +37,10 @@ const btn =
   "glow inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors";
 
 export default function Hero() {
-  const section = useRef<HTMLElement>(null);
   const words = `Hi, I'm ${profile.name}`.split(" ");
 
   return (
-    <section ref={section} id="home" className="relative overflow-hidden pt-16">
+    <section id="home" className="relative overflow-hidden pt-16">
       <div aria-hidden className="dots pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-4 px-4 md:px-6 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         <div className="order-2 pb-16 lg:order-1 lg:pb-0">
@@ -104,10 +103,22 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Desktop: the 3D canvas spans the whole hero (click-through) so the card can be thrown anywhere */}
-        <div className="order-1 h-[75svh] min-h-[520px] lg:pointer-events-none lg:absolute lg:inset-0 lg:h-auto">
-          <LanyardLoader eventSource={section} />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease }}
+          className="relative order-1 mx-auto w-full max-w-md pt-8 lg:order-2 lg:self-end lg:pt-0"
+        >
+          <Image
+            src={profile.photo}
+            alt={`Foto ${profile.name}`}
+            width={842}
+            height={1082}
+            priority
+            sizes="(min-width: 1024px) 448px, 90vw"
+            className="h-auto w-full [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+          />
+        </motion.div>
       </div>
     </section>
   );

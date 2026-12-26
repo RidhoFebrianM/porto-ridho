@@ -149,6 +149,7 @@ export const projects: Project[] = [
       "SPARK (Sistem Pemesanan Area Rapat Kepri) lets employees check room availability, book a meeting through an 8-step form (participants, room, layout, multimedia, catering, guest pickup), and track approvals. Admins approve or reject requests, manage rooms and accounts, and download usage reports. The database prevents double bookings even when many people book at once. Extra features include QR attendance for guests without accounts (with a PDF attendance sheet), business-trip requests, in-app and Web Push notifications, and installation as a PWA. Built with Flutter and Supabase (PostgreSQL, row-level security, Edge Functions).",
     tech: ["Flutter", "Dart", "Supabase", "PostgreSQL", "PWA"],
     image: "/images/projects/spark.jpg",
+    demo: "https://spark-ubp-kepri.vercel.app",
   },
 ];
 
